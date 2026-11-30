@@ -502,7 +502,12 @@
      trabajo y la unidad, y la conversion se cuenta recien cuando WhatsApp se abre de verdad.
      Busqueda (B1-B4), organico y quien no tiene JavaScript siguen igual: un toque y a WhatsApp.
      Base: el panel de G-007 (commits 5d64cc0 y 61602c9), sin la parte de horario. */
-  if (ES_ANUNCIO && CODIGO === 'M') (function () {
+  /* APAGADO el 29/11/2026 (A-034, pedido de Leandro): desde que Display esta apagado (11/11) los
+     toques sin querer bajaron solos, y el panel frenaba a la gente real (2.048 clics y 13 consultas
+     del 15 al 28/11). Ahora eys=m va directo a WhatsApp con "(anuncio M)", como Busqueda.
+     Para volver a prenderlo: PANEL_M = true. */
+  var PANEL_M = false;
+  if (PANEL_M && ES_ANUNCIO && CODIGO === 'M') (function () {
     /* Los mismos 11 motivos del desplegable "Motivo" del formulario (#contactForm). */
     var TRABAJOS = [
       'Consulta general',
