@@ -1583,6 +1583,15 @@ h2[id]{ scroll-margin-top:calc(var(--header-h) + 1rem); }
   font-family:var(--font-head); font-size:1.2rem; line-height:1.15; text-transform:uppercase; color:var(--txt);
 }
 .situ__body span{ display:block; font-size:.86rem; line-height:1.55; color:var(--txt-soft); }
+/* Servicio nuevo (A-036): ocupa la fila entera al final de la grilla, foto a la izquierda */
+.situ__nuevo{ display:inline-block; margin-bottom:.5rem; padding:.2rem .6rem; border-radius:999px; background:var(--red); color:#fff; font-style:normal; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+@media (min-width:641px){
+  .situ__item--ancho{ grid-column:1/-1; flex-direction:row; }
+  .situ__item--ancho .situ__img{ flex:0 0 40%; aspect-ratio:16/9; }
+  .situ__item--ancho .situ__body{ align-self:center; padding:1.6rem 2rem; }
+  .situ__item--ancho .situ__body strong{ font-size:1.6rem; }
+  .situ__item--ancho .situ__body span{ font-size:1rem; }
+}
 
 @media (max-width:1080px){
   .situ{ grid-template-columns:repeat(2,1fr); }
@@ -1660,25 +1669,7 @@ p, li{ text-wrap:pretty; }
   mask-image:linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
 
-/* Esquinas de visor sobre las fotos de trabajos (como la marca de encuadre de un plano) */
 .situ__img, .work__media{ position:relative; }
-.situ__img::after, .work__media::after{
-  --m:rgba(255,255,255,.9); --l:16px; --g:2px;
-  content:''; position:absolute; inset:10px; pointer-events:none; opacity:.55;
-  background:
-    linear-gradient(var(--m),var(--m)) top left / var(--l) var(--g) no-repeat,
-    linear-gradient(var(--m),var(--m)) top left / var(--g) var(--l) no-repeat,
-    linear-gradient(var(--m),var(--m)) top right / var(--l) var(--g) no-repeat,
-    linear-gradient(var(--m),var(--m)) top right / var(--g) var(--l) no-repeat,
-    linear-gradient(var(--m),var(--m)) bottom left / var(--l) var(--g) no-repeat,
-    linear-gradient(var(--m),var(--m)) bottom left / var(--g) var(--l) no-repeat,
-    linear-gradient(var(--m),var(--m)) bottom right / var(--l) var(--g) no-repeat,
-    linear-gradient(var(--m),var(--m)) bottom right / var(--g) var(--l) no-repeat;
-  transition:opacity .4s var(--ease), inset .5s var(--ease-out);
-}
-@media (hover:hover) and (pointer:fine){
-  .situ__item:hover .situ__img::after, .work:hover .work__media::after{ opacity:1; inset:7px; }
-}
 
 /* Fichas de Fabricacion: planilla con lineas finas en vez de barras con borde rojo */
 .specs{ gap:0; border-top:1px solid rgba(255,255,255,.16); }
@@ -1805,6 +1796,9 @@ p, li{ text-wrap:pretty; }
 @media (max-width:640px){
   .works.is-expandido .work:nth-child(6){ --d:.07s; }
   .works.is-expandido .work:nth-child(7){ --d:.14s; }
+  .works.is-expandido .work:nth-child(8){ --d:.21s; }
+  .works.is-expandido .work:nth-child(9){ --d:.07s; }
+  .works.is-expandido .work:nth-child(10){ --d:.14s; }
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1909,16 +1903,6 @@ p.cmp__ayuda{ display:none; margin:.9rem 0 0; font-size:.9rem; line-height:1.55;
 .cmp__perilla svg{ display:block; }
 .cmp--arrastra .cmp__perilla{ transform:scale(1.08); }
 .cmp__rango:focus-visible + .cmp__asa .cmp__perilla{ outline:3px solid #fff; outline-offset:3px; }
-/* Esquinas de visor abajo, la misma marca de encuadre que llevan las fotos de trabajos */
-.cmp--on::after{
-  --m:rgba(255,255,255,.9); --l:16px; --g:2px;
-  content:''; position:absolute; inset:10px; z-index:3; pointer-events:none; opacity:.6;
-  background:
-    linear-gradient(var(--m),var(--m)) bottom left / var(--l) var(--g) no-repeat,
-    linear-gradient(var(--m),var(--m)) bottom left / var(--g) var(--l) no-repeat,
-    linear-gradient(var(--m),var(--m)) bottom right / var(--l) var(--g) no-repeat,
-    linear-gradient(var(--m),var(--m)) bottom right / var(--g) var(--l) no-repeat;
-}
 @media (prefers-reduced-motion:no-preference){
   .cmp--suave .cmp__fig--despues{ transition:clip-path .6s var(--ease-out), -webkit-clip-path .6s var(--ease-out); }
   .cmp--suave .cmp__asa{ transition:transform .6s var(--ease-out); }
@@ -1947,3 +1931,32 @@ p.cmp__ayuda{ display:none; margin:.9rem 0 0; font-size:.9rem; line-height:1.55;
 
 /* Paginas de servicio: el comparador dentro del texto */
 .cmp-caja{ max-width:440px; margin:1.4rem auto 1.8rem; }
+
+/* Vista previa de la pagina al pasar el mouse por "Que necesita tu unidad" (solo con mouse; en el celular se toca y entra).
+   Se abre sobre la misma tarjeta, un poco mas ancha que ella, asi nunca se sale de la pantalla ni la tapa el menu. */
+.situ__prev{ display:none; }
+@media (hover:hover) and (pointer:fine) and (min-width:641px){
+  .situ__item{ overflow:visible; position:relative; }
+  .situ__item:hover{ z-index:20; }
+  .situ__prev{
+    display:flex; flex-direction:column; position:absolute; z-index:30; top:-10px; left:-10px; right:-10px;
+    background:#fff; color:var(--ink); border-radius:calc(var(--radius) + 4px); overflow:hidden;
+    box-shadow:0 24px 60px rgba(14,19,25,.32), 0 0 0 1px rgba(14,19,25,.08);
+    opacity:0; visibility:hidden; pointer-events:none; transform:translateY(6px) scale(.98); transform-origin:50% 0;
+    transition:opacity .16s var(--ease-out), transform .16s var(--ease-out), visibility 0s .16s;
+  }
+  .situ__item:hover .situ__prev, .situ__item:focus-visible .situ__prev{
+    opacity:1; visibility:visible; transform:none;
+    transition:opacity .2s var(--ease-out) .2s, transform .2s var(--ease-out) .2s, visibility 0s .2s;
+  }
+  .situ__prev-img{ display:block; aspect-ratio:16/9; background:var(--ink-3) center/cover no-repeat; }
+  .situ__prev-txt{ display:flex; flex-direction:column; gap:.4rem; padding:1rem 1.1rem 1.15rem; }
+  .situ__prev-txt b{ font-family:var(--font-head); font-size:1.3rem; line-height:1.1; text-transform:uppercase; letter-spacing:.01em; }
+  .situ__prev-txt span{ font-size:.88rem; line-height:1.5; color:#4a5560; }
+  .situ__prev-txt em{ margin-top:.2rem; font-style:normal; font-weight:700; font-size:.88rem; color:var(--red); }
+  /* La tarjeta ancha (hidrogrua): la vista previa ocupa la mitad de la foto, no todo el renglon */
+  .situ__item--ancho .situ__prev{ right:auto; width:calc(40% + 20px); }
+}
+@media (hover:hover) and (pointer:fine) and (min-width:641px) and (prefers-reduced-motion:reduce){
+  .situ__prev, .situ__item:hover .situ__prev{ transform:none; }
+}
