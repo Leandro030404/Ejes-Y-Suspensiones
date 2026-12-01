@@ -1954,8 +1954,8 @@ p.cmp__ayuda{ display:none; margin:.9rem 0 0; font-size:.9rem; line-height:1.55;
   .situ__prev-txt b{ font-family:var(--font-head); font-size:1.3rem; line-height:1.1; text-transform:uppercase; letter-spacing:.01em; }
   .situ__prev-txt span{ font-size:.88rem; line-height:1.5; color:#4a5560; }
   .situ__prev-txt em{ margin-top:.2rem; font-style:normal; font-weight:700; font-size:.88rem; color:var(--red); }
-  /* La tarjeta ancha (hidrogrua): la vista previa ocupa la mitad de la foto, no todo el renglon */
-  .situ__item--ancho .situ__prev{ right:auto; width:calc(40% + 20px); }
+  /* La tarjeta ancha (hidrogrua) ya muestra foto y texto grandes: sin vista previa (quedaba repetida, Leandro 01/12) */
+  .situ__item--ancho .situ__prev{ display:none; }
 }
 @media (hover:hover) and (pointer:fine) and (min-width:641px) and (prefers-reduced-motion:reduce){
   .situ__prev, .situ__item:hover .situ__prev{ transform:none; }
