@@ -1956,6 +1956,10 @@ p.cmp__ayuda{ display:none; margin:.9rem 0 0; font-size:.9rem; line-height:1.55;
   .situ__prev-txt em{ margin-top:.2rem; font-style:normal; font-weight:700; font-size:.88rem; color:var(--red); }
   /* La tarjeta ancha (hidrogrua) ya muestra foto y texto grandes: sin vista previa (quedaba repetida, Leandro 01/12) */
   .situ__item--ancho .situ__prev{ display:none; }
+  /* Todas las vistas previas del mismo alto (A-039): titulo siempre en 2 renglones de lugar y
+     descripcion en 5, asi una con titulo corto no queda mas chica que las otras (Leandro 02/12). */
+  .situ__prev-txt b{ min-height:2.2em; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; }
+  .situ__prev-txt span{ min-height:7.5em; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; line-clamp:5; overflow:hidden; }
 }
 @media (hover:hover) and (pointer:fine) and (min-width:641px) and (prefers-reduced-motion:reduce){
   .situ__prev, .situ__item:hover .situ__prev{ transform:none; }
