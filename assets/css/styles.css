@@ -1960,3 +1960,47 @@ p.cmp__ayuda{ display:none; margin:.9rem 0 0; font-size:.9rem; line-height:1.55;
 @media (hover:hover) and (pointer:fine) and (min-width:641px) and (prefers-reduced-motion:reduce){
   .situ__prev, .situ__item:hover .situ__prev{ transform:none; }
 }
+
+/* ── 36. Grillas sin huecos (A-038, 02/12/2026) ──
+   Las grillas "auto-fit" decidian solas cuantas columnas entraban, y segun la cantidad de
+   fotos o tarjetas dejaban una sola suelta en la ultima fila, o estiraban las que eran pocas
+   (2 fotos quedaban mucho mas grandes que en las otras paginas). Ahora cada grilla tiene
+   columnas fijas elegidas para que las filas queden completas. */
+.works{ grid-template-columns:repeat(2,1fr); }
+@media (min-width:1180px){
+  .works{ grid-template-columns:repeat(4,1fr); gap:1.2rem; }
+  .work__body{ padding:1.3rem 1.25rem 1.5rem; }
+  .work__body h3{ font-size:1.28rem; }
+}
+.page-gallery{ grid-template-columns:repeat(3,1fr); }
+.page-gallery:has(> :nth-child(2):last-child),
+.page-gallery:has(> :nth-child(4):last-child){ grid-template-columns:repeat(2,1fr); }
+.related{ grid-template-columns:repeat(3,1fr); }
+.mini-gallery{ grid-template-columns:repeat(3,1fr); }
+@media (min-width:1000px){ .mini-gallery{ grid-template-columns:repeat(6,1fr); } }
+.reviews{ grid-template-columns:repeat(2,1fr); }
+@media (min-width:1180px){ .reviews:has(> :nth-child(4):last-child){ grid-template-columns:repeat(4,1fr); } }
+@media (min-width:1000px){ .timeline{ grid-template-columns:repeat(5,1fr); } }
+@media (min-width:641px) and (max-width:999px){
+  .timeline{ grid-template-columns:repeat(6,1fr); }
+  .timeline > *{ grid-column:span 2; }
+  .timeline > :nth-last-child(-n+2){ grid-column:span 3; }
+}
+@media (max-width:640px){
+  .works, .related, .reviews, .timeline{ grid-template-columns:1fr; }
+  .page-gallery, .page-gallery:has(> :nth-child(2):last-child),
+  .page-gallery:has(> :nth-child(4):last-child){ grid-template-columns:1fr; }
+  .mini-gallery{ grid-template-columns:repeat(2,1fr); }
+}
+
+/* "Ver más" de los textos largos de Trabajos (A-038): asi las 4 tarjetas de una fila no quedan
+   con medio blanco abajo por culpa de una sola. El texto completo sigue en la pagina. */
+@media (min-width:641px){
+  .work__body h3 + p{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; line-clamp:5; overflow:hidden; }
+  .work__body h3 + p.is-abierto{ display:block; -webkit-line-clamp:unset; line-clamp:none; overflow:visible; }
+}
+.work__vermas{
+  margin-top:.55rem; padding:.3rem 0; border:0; background:none; cursor:pointer;
+  font:inherit; font-size:.88rem; font-weight:700; color:var(--red);
+}
+.work__vermas[hidden]{ display:none; }

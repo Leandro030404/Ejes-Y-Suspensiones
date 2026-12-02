@@ -307,6 +307,30 @@
   var verMasBtn = $('#verMas');
   if (verMasBtn) verMasBtn.addEventListener('click', expandirTrabajos);
   filters.forEach(function (b) { b.addEventListener('click', expandirTrabajos); });
+  // Textos largos de Trabajos: 5 renglones y un "Ver más" (A-038). El boton solo aparece
+  // si el texto no entra; en el celular (una columna) no se corta y el boton queda oculto.
+  var textosTrab = Array.prototype.slice.call(document.querySelectorAll('.work__body h3 + p'));
+  textosTrab.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'work__vermas'; b.hidden = true; b.textContent = 'Ver más';
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function () {
+      var abierto = p.classList.toggle('is-abierto');
+      b.textContent = abierto ? 'Ver menos' : 'Ver más';
+      b.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    });
+    p.insertAdjacentElement('afterend', b);
+  });
+  function medirTextosTrab() {
+    textosTrab.forEach(function (p) {
+      if (p.classList.contains('is-abierto')) return;
+      p.nextElementSibling.hidden = p.scrollHeight <= p.clientHeight + 2;
+    });
+  }
+  medirTextosTrab();
+  window.addEventListener('load', medirTextosTrab);
+  filters.forEach(function (b) { b.addEventListener('click', function () { setTimeout(medirTextosTrab, 600); }); });
+  var tMedir; window.addEventListener('resize', function () { clearTimeout(tMedir); tMedir = setTimeout(medirTextosTrab, 150); });
   var masEmpresa = $('.about__mas');
   if (masEmpresa && window.matchMedia('(min-width:900px)').matches) masEmpresa.open = true;
 
