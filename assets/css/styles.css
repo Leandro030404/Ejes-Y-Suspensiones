@@ -2008,3 +2008,10 @@ p.cmp__ayuda{ display:none; margin:.9rem 0 0; font-size:.9rem; line-height:1.55;
   font:inherit; font-size:.88rem; font-weight:700; color:var(--red);
 }
 .work__vermas[hidden]{ display:none; }
+
+/* Galeria de 5 fotos: 3 arriba y 2 abajo, sin hueco (A-041) */
+@media (min-width:641px){
+  .page-gallery:has(> :nth-child(5):last-child){ grid-template-columns:repeat(6,1fr); }
+  .page-gallery:has(> :nth-child(5):last-child) > *{ grid-column:span 2; }
+  .page-gallery:has(> :nth-child(5):last-child) > :nth-child(n+4){ grid-column:span 3; }
+}
