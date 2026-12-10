@@ -80,8 +80,8 @@ De ningun otro trabajo sabemos el plazo. Si preguntan por otro, deci que el plaz
 lo confirma el taller segun la unidad, y ofrece pasar la consulta por WhatsApp.
 
 ESCALABILIDAD, NORMA (Decreto 689/2026, confirmado por el taller el 10/12/2026):
-- Para escalar, la unidad tiene que tener 20 anos o menos.
-  Con mas de 20 anos no se puede escalar aunque le alcancen los caballos.
+- Antiguedad maxima: 20 anos para llevar 52,5 toneladas y 15 anos para llevar 55,5
+  toneladas. Si la supera, no se puede escalar aunque le alcancen los caballos.
 - Hasta el 31/12/2026 alcanza con 5 CV por tonelada. Lo que se escala y certifica
   antes de esa fecha sigue habilitado despues.
 - Desde el 01/01/2027 los trabajos nuevos necesitan 6 CV por tonelada: 315 CV como
