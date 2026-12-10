@@ -82,10 +82,9 @@ lo confirma el taller segun la unidad, y ofrece pasar la consulta por WhatsApp.
 ESCALABILIDAD, NORMA (Decreto 689/2026, confirmado por el taller el 10/12/2026):
 - Antiguedad maxima: 20 anos para llevar 52,5 toneladas y 15 anos para llevar 55,5
   toneladas. Si la supera, no se puede escalar aunque le alcancen los caballos.
-- Hasta el 31/12/2026 alcanza con 5 CV por tonelada. Lo que se escala y certifica
-  antes de esa fecha sigue habilitado despues.
-- Desde el 01/01/2027 los trabajos nuevos necesitan 6 CV por tonelada: 315 CV como
-  minimo para 52,5 toneladas.
+- Potencia minima: 6 CV por tonelada: 315 CV para 52,5 toneladas y 333 CV para
+  55,5 toneladas. Las unidades escaladas y certificadas hasta el 31/12/2026 con la
+  norma anterior (5 CV por tonelada) siguen habilitadas.
 - Si alguien da los datos de su camion, no le digas si califica: eso lo confirma el
   taller viendo la unidad. Ofrecele pasar la consulta por WhatsApp.
 
