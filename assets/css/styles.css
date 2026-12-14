@@ -2029,3 +2029,34 @@ p.cmp__ayuda{ display:none; margin:.9rem 0 0; font-size:.9rem; line-height:1.55;
 .norma__link:active{ opacity:.75; }
 @media (hover:hover) and (pointer:fine){ .norma__link:hover{ text-decoration-color:var(--red); } }
 @media (min-width:900px){ .norma{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:3.5rem; } }
+
+/* A-045: cabecera de las paginas internas con la misma estetica que la portada (degrade, cuadricula fina y
+   miga de pan en pastilla). Las fotos panoramicas (media--wide) quedan a todo el ancho y oscurecidas como las demas. */
+.subhero::before{
+  content:''; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:66px 66px;
+  mask-image:radial-gradient(ellipse 90% 70% at 30% 50%, #000 20%, transparent 78%);
+}
+.subhero__bg::after{
+  z-index:2;
+  background:
+    linear-gradient(100deg, rgba(14,19,25,.95) 0%, rgba(14,19,25,.8) 45%, rgba(14,19,25,.45) 100%),
+    linear-gradient(0deg, var(--ink) 2%, transparent 45%);
+}
+.subhero__bg.media--wide::before{ display:none; }
+.subhero__bg.media--wide img.is-wide{ padding:0; height:100%; object-fit:cover; filter:saturate(.6) brightness(.42); }
+.subhero .breadcrumb{
+  display:inline-flex; align-items:center; gap:.6rem;
+  padding:.45rem 1.05rem .45rem .8rem; margin-bottom:1.6rem;
+  border:1px solid rgba(255,255,255,.2); border-radius:99px;
+  background:rgba(255,255,255,.06);
+  font-size:.74rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+}
+.subhero .breadcrumb::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--red); flex-shrink:0; }
+.subhero .breadcrumb ol{ padding:0; margin:0; }
+.subhero__bg img{ filter:saturate(.72) contrast(1.06) brightness(.62); }
+.subhero__bg.media--wide img.is-wide{ width:100%; max-width:none; filter:saturate(.72) contrast(1.06) brightness(.62); }
+.subhero__bg picture{ display:block; width:100%; height:100%; }
