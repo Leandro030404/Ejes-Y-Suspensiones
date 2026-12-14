@@ -26,3 +26,23 @@ AGENTS.md
 CLAUDE.md
 PRODUCT.md
 .impeccable/
+
+# Nunca subir secretos ni datos (el repositorio es publico por GitHub Pages)
+.env
+.env.*
+*.key
+*.pem
+*.crt
+*.csr
+*.p12
+*.pfx
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+*.bak
+*.xlsx
+*.xls
+*.csv
+clave-*.txt
