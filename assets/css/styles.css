@@ -2015,3 +2015,17 @@ p.cmp__ayuda{ display:none; margin:.9rem 0 0; font-size:.9rem; line-height:1.55;
   .page-gallery:has(> :nth-child(5):last-child) > *{ grid-column:span 2; }
   .page-gallery:has(> :nth-child(5):last-child) > :nth-child(n+4){ grid-column:span 3; }
 }
+
+/* A-044: video de la norma 2027 (portada y /escalabilidad/). Cuadrado: entra entero en el celular sin ocupar toda la pantalla. */
+.page-video--cuadrado{ aspect-ratio:1/1; max-width:540px; margin-inline:auto; }
+.norma{ display:grid; gap:2rem; align-items:center; }
+.norma__video .page-video{ margin:0 auto; }
+.norma__lista{ list-style:none; padding:0; margin:1.4rem 0 1.9rem; display:grid; gap:.85rem; }
+.norma__lista li{ position:relative; padding-left:1.5rem; line-height:1.55; color:var(--txt-soft); }
+.norma__lista li strong{ color:var(--txt); }
+.norma__lista li::before{ content:''; position:absolute; left:0; top:.62em; width:.55rem; height:.55rem; border-radius:2px; background:var(--red); }
+.norma__cta{ display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.7rem; }
+.norma__link{ color:var(--txt); font-weight:600; text-decoration:underline; text-decoration-color:rgba(23,32,42,.3); text-underline-offset:4px; }
+.norma__link:active{ opacity:.75; }
+@media (hover:hover) and (pointer:fine){ .norma__link:hover{ text-decoration-color:var(--red); } }
+@media (min-width:900px){ .norma{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:3.5rem; } }
