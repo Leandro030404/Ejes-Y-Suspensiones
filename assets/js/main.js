@@ -1078,3 +1078,46 @@
   });
 
 })();
+
+/* A-051: calculadora "tu unidad y la norma 2027". Autocontenida, como el comparador.
+   Solo compara lo que escribe el visitante con los dos requisitos publicados del Decreto 689/2026:
+   315 CV y 20 anios para 52,5 t; 333 CV y 15 anios para 55,5 t. Si cambia la norma, se cambia ACA
+   y en los textos de la portada y de /escalabilidad/. */
+(function () {
+  var cajas = document.querySelectorAll('[data-calc27]');
+  if (!cajas.length) return;
+  var NIVELES = [{ t: '52,5', cv: 315, anios: 20 }, { t: '55,5', cv: 333, anios: 15 }];
+  var BASE = 'Hola, quiero consultar por la escalabilidad de una unidad.';
+  var hoy = new Date().getFullYear();
+  var REF = Math.max(hoy, 2027);            // la norma rige desde 2027: la antiguedad se cuenta a ese anio
+  function celda(ok, txt) { return '<td class="' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Cumple' : txt) + '</td>'; }
+  Array.prototype.forEach.call(cajas, function (caja) {
+    var inCv = caja.querySelector('[data-calc-cv]'), inAnio = caja.querySelector('[data-calc-anio]');
+    var res = caja.querySelector('[data-calc-res]');
+    var wsp = caja.querySelector('[data-calc-wsp]') || (caja.parentNode && caja.parentNode.querySelector('[data-calc-wsp]'));
+    var vacio = res.innerHTML;
+    caja.hidden = false;
+    function calcular() {
+      var cv = parseInt(inCv.value, 10), anio = parseInt(inAnio.value, 10);
+      var valido = cv >= 50 && cv <= 1000 && anio >= 1950 && anio <= hoy + 1;
+      if (wsp) wsp.href = 'https://wa.me/5493416855469?text=' + encodeURIComponent(BASE + (valido ? ' Motor de ' + cv + ' CV, año ' + anio + '.' : ''));
+      if (!valido) { res.innerHTML = vacio; return; }
+      var edad = Math.max(0, REF - anio), mejor = null, filas = '';
+      NIVELES.forEach(function (n) {
+        var okCv = cv >= n.cv, okEdad = edad <= n.anios;
+        if (okCv && okEdad) mejor = n;
+        var falta = n.cv - cv, sobra = edad - n.anios;
+        filas += '<tr><th scope="row">' + n.t + ' t</th>' +
+          celda(okCv, 'Faltan ' + falta + ' CV (pide ' + n.cv + ')') +
+          celda(okEdad, 'Se pasa ' + sobra + (sobra === 1 ? ' año' : ' años') + ' (tope ' + n.anios + ')') + '</tr>';
+      });
+      var veredicto = mejor
+        ? '<p class="calc27__veredicto is-ok">Con ' + cv + ' CV y ' + edad + (edad === 1 ? ' año' : ' años') + ' en ' + REF + ', cumple potencia y antigüedad para ' + mejor.t + ' toneladas.</p>'
+        : '<p class="calc27__veredicto is-no">Con ' + cv + ' CV y ' + edad + (edad === 1 ? ' año' : ' años') + ' en ' + REF + ', no llega a lo que pide la norma para 52,5 toneladas.</p>';
+      res.innerHTML = veredicto +
+        '<table class="calc27__tabla"><thead><tr><th scope="col">Para</th><th scope="col">Potencia</th><th scope="col">Antigüedad</th></tr></thead><tbody>' + filas + '</tbody></table>';
+    }
+    inCv.addEventListener('input', calcular);
+    inAnio.addEventListener('input', calcular);
+  });
+})();

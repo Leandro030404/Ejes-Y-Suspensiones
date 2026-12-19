@@ -35,7 +35,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BarlowCondensed-700-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Inter-400-latin.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=0b0fdac3">
+<link rel="stylesheet" href="assets/css/styles.css?v=3c4df1e0">
 <script>document.documentElement.className += ' js';</script>
 
 <script type="application/ld+json">
@@ -405,8 +405,23 @@
         <li><strong>Antigüedad máxima:</strong> 20 años para 52,5 toneladas · 15 años para 55,5 toneladas.</li>
         <li><strong>Modificación homologada</strong>, con la documentación del trabajo realizado.</li>
       </ul>
+      <div class="calc27" data-calc27 hidden>
+        <h3 class="calc27__titulo">Probá con tu unidad</h3>
+        <div class="calc27__campos">
+          <label class="calc27__campo">Potencia del motor (CV)
+            <input type="number" inputmode="numeric" min="50" max="1000" placeholder="Ej.: 340" data-calc-cv>
+          </label>
+          <label class="calc27__campo">Año de fabricación
+            <input type="number" inputmode="numeric" min="1950" max="2100" placeholder="Ej.: 2015" data-calc-anio>
+          </label>
+        </div>
+        <div class="calc27__res" data-calc-res aria-live="polite">
+          <p class="calc27__veredicto">Completá los dos datos y mirá qué pide la norma para tu unidad.</p>
+        </div>
+        <p class="calc27__nota">Cuenta orientativa con los dos requisitos del Decreto 689/2026 (potencia y antigüedad, tomando el año de fabricación). Si la unidad se puede escalar se confirma viéndola en el taller.</p>
+      </div>
       <div class="norma__cta">
-        <a href="https://wa.me/5493416855469?text=Hola%2C%20quiero%20consultar%20por%20la%20escalabilidad%20de%20una%20unidad." target="_blank" rel="noopener" class="btn btn--wsp btn--lg">Consultar por mi unidad</a>
+        <a href="https://wa.me/5493416855469?text=Hola%2C%20quiero%20consultar%20por%20la%20escalabilidad%20de%20una%20unidad." target="_blank" rel="noopener" class="btn btn--wsp btn--lg" data-calc-wsp>Consultar por mi unidad</a>
         <a href="escalabilidad/" class="norma__link">Ver cómo hacemos la escalabilidad</a>
       </div>
     </div>
@@ -1212,6 +1227,6 @@
   </figure>
 </div>
 
-<script src="assets/js/main.js?v=99bca137"></script>
+<script src="assets/js/main.js?v=f89e0403"></script>
 </body>
 </html>
