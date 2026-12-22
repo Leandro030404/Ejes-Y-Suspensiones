@@ -35,7 +35,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BarlowCondensed-700-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Inter-400-latin.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=3c4df1e0">
+<link rel="stylesheet" href="assets/css/styles.css?v=1b30054b">
 <script>document.documentElement.className += ' js';</script>
 
 <script type="application/ld+json">
@@ -442,6 +442,10 @@
       <button class="filter" data-filter="eje" aria-pressed="false">3er eje</button>
       <button class="filter" data-filter="chasis" aria-pressed="false">Chasis</button>
       <button class="filter" data-filter="susp" aria-pressed="false">Suspensión y frenos</button>
+      <span class="filters__marca">Por marca</span>
+      <button class="filter" data-filter="iveco" aria-pressed="false">Iveco</button>
+      <button class="filter" data-filter="mercedes" aria-pressed="false">Mercedes-Benz</button>
+      <button class="filter" data-filter="scania" aria-pressed="false">Scania</button>
     </div>
 
     <div class="works" id="works">
@@ -460,7 +464,7 @@
         </div>
       </article>
 
-      <article class="work reveal" style="--d:.16s" data-cat="eje">
+      <article class="work reveal" style="--d:.16s" data-cat="eje iveco">
         <button class="work__media" data-lightbox data-img="assets/img/trabajo-3er-eje-tractor.webp" data-caption="3er eje neumático en unidad tractora — Cliente Rivosecchi" aria-label="Ampliar foto del 3er eje en tractor">
           <picture>
             <source type="image/webp" srcset="assets/img/trabajo-3er-eje-tractor-800.webp 800w, assets/img/trabajo-3er-eje-tractor.webp 1280w" sizes="(max-width: 900px) 100vw, 1200px">
@@ -469,13 +473,13 @@
           <span class="work__zoom" aria-hidden="true">＋</span>
         </button>
         <div class="work__body">
-          <p class="work__client">Cliente Rivosecchi</p>
+          <p class="work__client">Cliente Rivosecchi · Iveco</p>
           <h3>3er eje neumático · Tractor</h3>
           <p>Alargue de chasis. Colocación de 3er eje neumático. Reubicación del plato de arrastre. Unidad tractora.</p>
         </div>
       </article>
 
-      <article class="work reveal" style="--d:.24s" data-cat="eje">
+      <article class="work reveal" style="--d:.24s" data-cat="eje mercedes">
         <button class="work__media" data-lightbox data-img="assets/img/tercer-eje-atego-trasera.webp" data-caption="Tercer eje neumático y alargue de chasis en Mercedes-Benz Atego" aria-label="Ampliar foto: Mercedes-Benz Atego con tercer eje neumático y chasis alargado">
           <picture>
             <source type="image/webp" srcset="assets/img/tercer-eje-atego-trasera-800.webp 800w, assets/img/tercer-eje-atego-trasera.webp 1600w" sizes="(max-width: 900px) 100vw, 1200px">
@@ -490,7 +494,7 @@
         </div>
       </article>
 
-      <article class="work reveal" data-cat="eje">
+      <article class="work reveal" data-cat="eje iveco">
         <button class="work__media" data-lightbox data-img="assets/img/trabajo-3er-eje-chasis.webp" data-caption="3er eje neumático en chasis — Cliente Germat S.R.L." aria-label="Ampliar foto del 3er eje en chasis">
           <picture>
             <source type="image/webp" srcset="assets/img/trabajo-3er-eje-chasis-800.webp 800w, assets/img/trabajo-3er-eje-chasis.webp 1600w" sizes="(max-width: 900px) 100vw, 1200px">
@@ -499,13 +503,28 @@
           <span class="work__zoom" aria-hidden="true">＋</span>
         </button>
         <div class="work__body">
-          <p class="work__client">Cliente Germat S.R.L.</p>
+          <p class="work__client">Cliente Germat S.R.L. · Iveco</p>
           <h3>3er eje neumático · Chasis</h3>
           <p>Alargue de chasis. Colocación de 3er eje neumático. Refuerzo exterior completo (envainado). Unidad preparada para colocación de carrocería de hidrogrúa.</p>
         </div>
       </article>
 
-      <article class="work reveal" style="--d:.16s" data-cat="chasis">
+      <article class="work reveal" style="--d:.08s" data-cat="eje scania">
+        <button class="work__media" data-lightbox data-img="assets/img/hidrogrua-scania-chasis.webp" data-caption="Tercer eje en Scania con hidrogrúa" aria-label="Ampliar foto: Scania con tercer eje">
+          <picture>
+            <source type="image/webp" srcset="assets/img/hidrogrua-scania-chasis-800.webp 800w, assets/img/hidrogrua-scania-chasis.webp 1280w" sizes="(max-width: 900px) 100vw, 1200px">
+            <img src="assets/img/hidrogrua-scania-chasis.jpg" srcset="assets/img/hidrogrua-scania-chasis-800.jpg 800w, assets/img/hidrogrua-scania-chasis.jpg 1280w" sizes="(max-width: 900px) 100vw, 1200px" width="1280" height="960" decoding="async" alt="Scania con hidrogrúa y tercer eje, vista trasera frente al taller" loading="lazy">
+          </picture>
+          <span class="work__zoom" aria-hidden="true">＋</span>
+        </button>
+        <div class="work__body">
+          <p class="work__client">Scania</p>
+          <h3>3er eje · Scania con hidrogrúa</h3>
+          <p>Colocación de tercer eje en una unidad Scania con hidrogrúa.</p>
+        </div>
+      </article>
+
+      <article class="work reveal" style="--d:.16s" data-cat="chasis iveco">
         <button class="work__media" data-lightbox data-img="assets/img/trabajo-cambio-chasis-tractor.webp" data-caption="Cambio de chasis a tractor — Cliente SL Natural S.R.L." aria-label="Ampliar foto de cambio de chasis a tractor">
           <picture>
             <source type="image/webp" srcset="assets/img/trabajo-cambio-chasis-tractor-800.webp 800w, assets/img/trabajo-cambio-chasis-tractor.webp 1280w" sizes="(max-width: 900px) 100vw, 1200px">
@@ -514,7 +533,7 @@
           <span class="work__zoom" aria-hidden="true">＋</span>
         </button>
         <div class="work__body">
-          <p class="work__client">Cliente SL Natural S.R.L.</p>
+          <p class="work__client">Cliente SL Natural S.R.L. · Iveco</p>
           <h3>Cambio de chasis a tractor</h3>
           <p>Cambio de unidad chasis a tractor. Se modificó la distancia entre ejes (cambio de paso) y se acortó el chasis a medidas estándar de tractor, colocando plato de arrastre homologado.</p>
         </div>
@@ -565,7 +584,7 @@
         </div>
       </article>
     </div>
-    <div class="works__mas"><button type="button" class="btn btn--primary btn--lg" id="verMas">Ver los 8 trabajos</button></div>
+    <div class="works__mas"><button type="button" class="btn btn--primary btn--lg" id="verMas">Ver los 9 trabajos</button></div>
   </div>
 </section>
 
@@ -742,6 +761,7 @@
         </picture>
       </button>
     </div>
+    <p class="reveal" style="text-align:center;margin-top:2.4rem"><a href="assets/catalogo-eys.pdf" target="_blank" rel="noopener" class="btn btn--ghost btn--lg">Descargar catálogo (PDF)</a></p>
   </div>
 </section>
 
@@ -1227,6 +1247,6 @@
   </figure>
 </div>
 
-<script src="assets/js/main.js?v=f89e0403"></script>
+<script src="assets/js/main.js?v=e6028e07"></script>
 </body>
 </html>

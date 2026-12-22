@@ -284,7 +284,7 @@
       });
 
       works.forEach(function (w, i) {
-        var show = cat === 'all' || w.dataset.cat === cat;
+        var show = cat === 'all' || (' ' + w.dataset.cat + ' ').indexOf(' ' + cat + ' ') > -1;
         if (show) {
           w.classList.remove('is-hidden');
           w.style.opacity = '0';
