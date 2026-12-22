@@ -792,6 +792,13 @@ p:last-child{ margin-bottom:0; }
 }
 .map{ display:block; width:100%; height:clamp(340px,52vh,520px); border:0; }
 .map__cta{ position:absolute; right:1.2rem; bottom:1.2rem; z-index:2; }
+/* Mapa fijo con los colores de la marca (A-061): imagen propia, el punto queda siempre en el centro */
+.map--fija{ position:relative; overflow:hidden; background:#14171c; }
+.map--fija picture, .map--fija picture img{ display:block; width:100%; height:100%; object-fit:cover; }
+.map__pin{ position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:var(--red); border:3px solid #fff; box-shadow:0 0 0 9px rgba(217,38,28,.28); }
+.map__card{ position:absolute; left:0; right:0; margin:0 auto; width:max-content; max-width:calc(100% - 1.5rem); bottom:calc(50% + 28px); display:flex; align-items:center; gap:.7rem; padding:.5rem .95rem .5rem .5rem; border-radius:12px; background:#fff; color:var(--ink); box-shadow:0 14px 32px rgba(0,0,0,.5); font-size:.8rem; line-height:1.35; white-space:nowrap; }
+.map__card img{ width:68px; height:52px; object-fit:cover; border-radius:8px; }
+.map__card strong{ display:block; font-size:.9rem; }
 
 /* ── 19. CTA final ────────────────────────────────── */
 .cta-final{

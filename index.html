@@ -35,7 +35,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BarlowCondensed-700-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Inter-400-latin.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=1b30054b">
+<link rel="stylesheet" href="assets/css/styles.css?v=dfdd9a5c">
 <script>document.documentElement.className += ' js';</script>
 
 <script type="application/ld+json">
@@ -1116,13 +1116,19 @@
     </header>
 
     <div class="map-wrap reveal">
-      <iframe
-        class="map"
-        title="Mapa de ubicación de EyS Ejes y Suspensiones — Av. San Diego 2103, Villa Gobernador Gálvez"
-        src="https://www.google.com/maps?q=Ejes%20y%20Suspensiones%2C%20Av%20San%20Diego%202103%2C%20Villa%20Gobernador%20Galvez%2C%20Santa%20Fe&output=embed"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen></iframe>
+      <a class="map map--fija" href="https://maps.google.com/maps?q=Av+San+Diego+2103,+Villa+Gobernador+Galvez,+Santa+Fe,+Argentina" target="_blank" rel="noopener" aria-label="Abrir la ubicación de EyS en Google Maps">
+        <picture>
+          <source media="(max-width: 640px)" type="image/webp" srcset="assets/img/mapa-eys-800.webp">
+          <source media="(max-width: 640px)" srcset="assets/img/mapa-eys-800.jpg">
+          <source type="image/webp" srcset="assets/img/mapa-eys.webp">
+          <img src="assets/img/mapa-eys.jpg" width="1600" height="900" decoding="async" loading="lazy" alt="Mapa de la zona: EyS está en Av. San Diego 2103, Villa Gobernador Gálvez, al sur del arroyo Saladillo y de la Circunvalación de Rosario">
+        </picture>
+        <span class="map__pin" aria-hidden="true"></span>
+        <span class="map__card">
+          <img src="assets/img/taller-frente-800.jpg" width="800" height="601" decoding="async" loading="lazy" alt="">
+          <span><strong>EyS · Ejes y Suspensiones</strong>Av. San Diego 2103<br>Lun a vie de 8 a 15</span>
+        </span>
+      </a>
       <a class="map__cta btn btn--primary" href="https://maps.google.com/maps?q=Av+San+Diego+2103,+Villa+Gobernador+Galvez,+Santa+Fe,+Argentina" target="_blank" rel="noopener">Abrir en Google Maps</a>
     </div>
 
