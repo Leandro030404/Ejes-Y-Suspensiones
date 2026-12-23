@@ -442,7 +442,8 @@
     if (tel && tel.replace(/[^\d]/g, '').length < 6) { setError('telefono', 'Revisá el teléfono.'); ok = false; }
     else setError('telefono', '');
 
-    if (v('mensaje').length < 10) { setError('mensaje', 'Contanos un poco más (mínimo 10 caracteres).'); ok = false; }
+    // En el formulario por pasos (A-063) el mensaje es opcional: alcanza con el trabajo y el nombre.
+    if (!form.classList.contains('form--pasos') && v('mensaje').length < 10) { setError('mensaje', 'Contanos un poco más (mínimo 10 caracteres).'); ok = false; }
     else setError('mensaje', '');
 
     return ok;
@@ -459,9 +460,11 @@
     if (v('telefono')) lines.push('Teléfono: ' + v('telefono'));
     lines.push('Motivo: ' + v('motivo'));
     if (v('unidad')) lines.push('Unidad: ' + v('unidad'));
-    lines.push('');
-    lines.push('Mensaje:');
-    lines.push(v('mensaje'));
+    if (v('mensaje')) {
+      lines.push('');
+      lines.push('Mensaje:');
+      lines.push(v('mensaje'));
+    }
     return lines.join('\n');
   }
 
@@ -476,6 +479,8 @@
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      // Enter en un paso intermedio avanza, no envia.
+      if (form.eysPaso && form.eysPaso.actual() < 3) { form.eysPaso.ir(form.eysPaso.actual() + 1); return; }
       if (!validate()) { fail(); return; }
 
       var url = 'https://wa.me/' + WSP_NUMBER + '?text=' + encodeURIComponent(buildMessage() + (ES_ANUNCIO ? ' ' + TAG_ORIGEN : ''));
@@ -502,6 +507,104 @@
         if (el.closest('.field').classList.contains('has-error')) setError(el.name, '');
       });
     });
+
+    /* Formulario en tres pasos (A-063): una pregunta por pantalla, con botones grandes.
+       1) que trabajo  2) que unidad  3) nombre y enviar. Se arma con JS sobre el mismo HTML:
+       sin JS queda el formulario completo de siempre. Email y telefono no se piden (por WhatsApp
+       llega el numero y por correo la direccion). En las paginas de servicio el trabajo ya viene
+       elegido y se arranca en el paso 2. */
+    (function () {
+      var sel = form.elements['motivo'], fUnidad = form.elements['unidad'], fNombre = form.elements['nombre'], fMsj = form.elements['mensaje'];
+      var acciones = $('.form__actions', form);
+      if (!sel || !fUnidad || !fNombre || !fMsj || !acciones) return;
+      var campo = function (el) { return el.closest('.field'); };
+      var crear = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+
+      var cab = crear('div', 'pasos__cab');
+      var cuenta = crear('p', 'pasos__cuenta');
+      var puntos = crear('div', 'pasos__puntos'); puntos.setAttribute('aria-hidden', 'true');
+      puntos.innerHTML = '<span></span><span></span><span></span>';
+      cab.appendChild(puntos); cab.appendChild(cuenta);
+
+      var TIT = ['¿Qué trabajo necesitás?', '¿Qué unidad es?', '¿A nombre de quién?'];
+      var pasos = TIT.map(function (t) {
+        var p = crear('div', 'paso'); p.hidden = true;
+        var h = crear('h3', 'paso__titulo', t); h.tabIndex = -1;
+        p.appendChild(h);
+        return p;
+      });
+
+      var actual = 0;
+      // Si la pagina ya trae su trabajo elegido, se da por contestado el paso 1.
+      var tocado = sel.value !== 'Consulta general';
+      // Nombres cortos para los botones (entran de a dos por fila en celular). Al mensaje va el motivo completo.
+      var CORTO = { 'Consulta general': 'Otra consulta', 'Colocación de 3er eje': 'Tercer eje', 'Escalabilidad / modificación de chasis': 'Escalabilidad', 'Cambio de chasis a tractor': 'Chasis a tractor', 'Sistema de freno ABS': 'Freno ABS', 'Fabricación de ejes autodireccionales': 'Ejes autodireccionales', 'Ejes trunnion / carretones': 'Ejes trunnion' };
+      var nombreDe = function (valor) { return CORTO[valor] || valor; };
+
+      // Paso 1: un boton por trabajo. "Consulta general" va al final como "Otra consulta".
+      var ops = crear('div', 'paso__opciones');
+      var lista = Array.prototype.slice.call(sel.options);
+      lista.push(lista.shift());
+      lista.forEach(function (o) {
+        var b = crear('button', 'paso__op', nombreDe(o.value));
+        b.type = 'button'; b.setAttribute('data-valor', o.value);
+        if (/\S{15,}/.test(b.textContent)) b.className += ' paso__op--largo';
+        b.addEventListener('click', function () { sel.value = o.value; tocado = true; ir(2); });
+        ops.appendChild(b);
+      });
+      pasos[0].appendChild(ops);
+      function marcar() {
+        $$('.paso__op', ops).forEach(function (b) {
+          var si = tocado && b.getAttribute('data-valor') === sel.value;
+          b.classList.toggle('is-on', si); b.setAttribute('aria-pressed', si ? 'true' : 'false');
+        });
+      }
+
+      // Paso 2: la unidad (opcional).
+      var lu = $('label', campo(fUnidad)); if (lu) lu.textContent = 'Marca, modelo y año (si lo sabés)';
+      pasos[1].appendChild(campo(fUnidad));
+      var nav2 = crear('div', 'paso__nav');
+      var sig = crear('button', 'btn btn--primary btn--lg', 'Siguiente'); sig.type = 'button';
+      sig.addEventListener('click', function () { ir(3); });
+      nav2.appendChild(sig); pasos[1].appendChild(nav2);
+
+      // Paso 3: nombre, mensaje opcional y los botones de enviar que ya existian.
+      var lm = $('label', campo(fMsj)); if (lm) lm.textContent = '¿Algo más que quieras contarnos? (opcional)';
+      fMsj.required = false; fMsj.rows = 3;
+      pasos[2].appendChild(campo(fNombre)); pasos[2].appendChild(campo(fMsj)); pasos[2].appendChild(acciones);
+
+      var atras = crear('button', 'paso__atras', '← Volver'); atras.type = 'button';
+      atras.addEventListener('click', function () { ir(actual - 1); });
+
+      var fila = $('.field-row', form); if (fila) fila.hidden = true;
+      campo(sel).hidden = true;
+      form.insertBefore(cab, form.firstChild);
+      var ancla = cab.nextSibling;
+      // Los tres pasos van apilados en la misma celda: el formulario mide siempre lo que el paso
+      // mas alto y no salta de tamano al avanzar.
+      var pila = crear('div', 'pasos__pila');
+      pasos.forEach(function (p) { pila.appendChild(p); });
+      form.insertBefore(pila, ancla);
+      form.insertBefore(atras, ancla);
+      form.classList.add('form--pasos');
+
+      function ir(n, sinFoco) {
+        n = Math.max(1, Math.min(3, n));
+        actual = n;
+        pasos.forEach(function (p, i) { p.hidden = i !== n - 1; });
+        cuenta.textContent = 'Paso ' + n + ' de 3' + (n > 1 && tocado ? ' · ' + nombreDe(sel.value) : '');
+        Array.prototype.forEach.call(puntos.children, function (s, i) { s.className = i < n ? 'is-on' : ''; });
+        atras.classList.toggle('is-off', n === 1); atras.disabled = n === 1;
+        marcar();
+        if (status) status.textContent = '';
+        if (!sinFoco) {
+          var foco = n === 2 ? fUnidad : n === 3 ? fNombre : $('.paso__titulo', pasos[0]);
+          try { foco.focus({ preventScroll: true }); } catch (err) {}
+        }
+      }
+      form.eysPaso = { actual: function () { return actual; }, ir: ir };
+      ir(tocado ? 2 : 1, true);
+    })();
   }
 
   /* ── 11. Scroll suave con offset (fallback) ────── */

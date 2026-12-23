@@ -2165,3 +2165,65 @@ p.cmp__ayuda{ display:none; margin:.9rem 0 0; font-size:.9rem; line-height:1.55;
     }
   }
 }
+
+/* ── 38. Formulario en tres pasos (A-063) ───────────────────────────────────────
+   Lo arma main.js sobre el formulario de siempre (clase .form--pasos). Una pregunta por
+   pantalla; los trabajos son botones grandes para tocar con el dedo. */
+.form--pasos [hidden]{ display:none !important; }
+.pasos__cab{ display:flex; flex-direction:column; align-items:center; gap:.6rem; margin-bottom:1.4rem; text-align:center; }
+.pasos__puntos{ display:flex; gap:.4rem; }
+.pasos__puntos span{ width:2.6rem; height:5px; border-radius:3px; background:var(--line); transition:background-color .25s var(--ease-out); }
+.pasos__puntos span.is-on{ background:var(--red); }
+.pasos__cuenta{ margin:0; font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--txt-soft); }
+
+/* Los pasos comparten celda: el alto es el del mas alto y no cambia al avanzar. */
+.pasos__pila{ display:grid; }
+.form--pasos .paso, .form--pasos .paso[hidden]{
+  grid-area:1 / 1; display:flex !important; flex-direction:column; justify-content:center; min-width:0;
+}
+.form--pasos .paso[hidden]{ visibility:hidden; pointer-events:none; }
+.paso__titulo{ font-size:1.7rem; text-transform:uppercase; text-align:center; margin:0 0 1.3rem; outline:0; }
+
+.paso__opciones{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-auto-rows:1fr; gap:.6rem; }
+.paso__op{
+  position:relative; display:flex; align-items:center; justify-content:center; min-height:3.9rem; padding:.6rem 1rem;
+  text-align:center; font:700 1.12rem/1.15 var(--font-head); letter-spacing:.02em; text-transform:uppercase; color:var(--ink);
+  background:var(--paper); border:1.5px solid var(--line); border-radius:12px; cursor:pointer;
+  box-shadow:0 1px 2px rgba(15,18,23,.05);
+  transition:border-color .16s var(--ease-out), background-color .16s var(--ease-out), color .16s var(--ease-out), transform .16s var(--ease-out);
+}
+.paso__op:last-child:nth-child(odd){ grid-column:1 / -1; }
+.paso__op:active{ transform:scale(.97); }
+.paso__op.is-on{ border-color:var(--red); background:var(--red); color:#fff; }
+.paso__op:focus-visible, .paso__atras:focus-visible{ outline:3px solid var(--red); outline-offset:2px; }
+@media (hover:hover) and (pointer:fine){ .paso__op:hover{ border-color:var(--red); } }
+
+/* Pasos 2 y 3: una columna angosta y centrada. */
+.form--pasos .paso .field, .form--pasos .paso__nav, .form--pasos .form__actions{ width:100%; max-width:27rem; margin-inline:auto; }
+.form--pasos .paso .field label{ display:block; text-align:center; }
+.form--pasos .paso .field input{ text-align:center; }
+.paso__nav{ display:flex; margin-top:.2rem; }
+.paso__nav .btn, .form--pasos .form__actions .btn{ flex:1 1 100%; justify-content:center; }
+.form--pasos .form__actions{ margin-top:.2rem; }
+.paso__atras{
+  display:block; margin:1.1rem auto 0; padding:.5rem .9rem; background:none; border:0;
+  font:inherit; font-weight:600; font-size:.9rem; color:var(--txt-soft); cursor:pointer;
+}
+.paso__atras.is-off{ visibility:hidden; }
+.form--pasos .form__note, .form--pasos .form__status{ text-align:center; }
+@media (prefers-reduced-motion:no-preference){
+  .form--pasos .paso:not([hidden]){ animation:pasoCambia .22s var(--ease-out); }
+  @keyframes pasoCambia{ from{ opacity:0; transform:translateY(8px); } }
+}
+@media (max-width:480px){
+  .paso__titulo{ font-size:1.45rem; }
+  .paso__opciones{ gap:.5rem; }
+  /* En celular cada boton lleva su flecha: avisa que al tocar se avanza. */
+  .paso__op{ min-height:3.8rem; padding:.5rem 1.35rem .5rem .6rem; font-size:clamp(.74rem,3.7vw,.93rem); letter-spacing:.01em; }
+  .paso__op::after{
+    content:''; position:absolute; right:.6rem; top:50%; width:.42rem; height:.42rem; margin-top:-.26rem;
+    border-right:2.5px solid var(--red); border-top:2.5px solid var(--red); transform:rotate(45deg);
+  }
+  .paso__op.is-on::after{ border-color:#fff; }
+  .paso__op--largo{ font-size:clamp(.68rem,3.25vw,.84rem); letter-spacing:0; }
+}
