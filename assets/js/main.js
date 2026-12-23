@@ -1316,3 +1316,32 @@
     img.addEventListener('error', function () { mostrar(false); }, { once: true });
   });
 })();
+
+/* ── Mapa interactivo de la portada (A-065) ──────────────────────────────────────
+   La libreria del mapa (MapLibre, servida desde este sitio) pesa, asi que se pide recien
+   cuando el mapa esta por entrar en pantalla. Si el navegador no puede (sin WebGL, sin
+   modulos) o algo falla, queda la imagen fija, que es un enlace a Google Maps. */
+(function () {
+  var caja = document.querySelector('.map--fija');
+  if (!caja || !('IntersectionObserver' in window)) return;
+  var VERSION = '1';
+  function conWebGL() {
+    try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
+  }
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    if (!conWebGL()) return;
+    var hoja = document.createElement('link');
+    hoja.rel = 'stylesheet'; hoja.href = '/assets/mapa/maplibre/maplibre-gl.css?v=' + VERSION;
+    hoja.onload = function () {
+      try {
+        new Function('u', 'return import(u)')('/assets/mapa/mapa.js?v=' + VERSION)
+          .then(function (m) { m.montar(document.querySelector('.map--fija')); })
+          .catch(function () {});
+      } catch (e) {}
+    };
+    document.head.appendChild(hoja);
+  }, { rootMargin: '600px 0px' });
+  io.observe(caja);
+})();

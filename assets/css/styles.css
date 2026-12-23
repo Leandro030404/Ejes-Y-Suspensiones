@@ -799,6 +799,22 @@ p:last-child{ margin-bottom:0; }
 .map__card{ position:absolute; left:0; right:0; margin:0 auto; width:max-content; max-width:calc(100% - 1.5rem); bottom:calc(50% + 28px); display:flex; align-items:center; gap:.7rem; padding:.5rem .95rem .5rem .5rem; border-radius:12px; background:#fff; color:var(--ink); box-shadow:0 14px 32px rgba(0,0,0,.5); font-size:.8rem; line-height:1.35; white-space:nowrap; }
 .map__card img{ width:68px; height:52px; object-fit:cover; border-radius:8px; }
 .map__card strong{ display:block; font-size:.9rem; }
+/* Mapa interactivo (A-065): MapLibre se monta encima de la imagen fija y se funde cuando termino
+   de dibujar. Lo carga main.js recien cuando el mapa esta por entrar en pantalla. */
+.map--viva .map__lienzo.map__lienzo{ position:absolute; inset:0; opacity:0; transition:opacity .6s var(--ease-out); }
+.map--viva.is-lista .map__lienzo{ opacity:1; }
+.map--viva .map__pin, .map--viva .map__card{ left:auto; right:auto; top:auto; bottom:auto; margin:0; }
+.map--viva .map__card{ pointer-events:none; }
+.map--viva:not(.is-lista) .map__pin, .map--viva:not(.is-lista) .map__card{ visibility:hidden; }
+.map--viva .maplibregl-ctrl-group{ background:#1c2027; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,.45); overflow:hidden; }
+.map--viva .maplibregl-ctrl-group button{ width:40px; height:40px; background-color:transparent; }
+.map--viva .maplibregl-ctrl-group button + button{ border-top:1px solid rgba(255,255,255,.12); }
+.map--viva .maplibregl-ctrl-group button .maplibregl-ctrl-icon{ filter:invert(1); }
+.map--viva .map__lienzo{ font:inherit; }
+.map--viva .maplibregl-ctrl.maplibregl-ctrl-attrib{ background:rgba(20,23,28,.85); color:#8d95a1; font-size:.68rem; }
+.map--viva .maplibregl-ctrl-attrib-button{ filter:invert(1); opacity:.7; }
+.map--viva .maplibregl-ctrl-attrib a{ color:inherit; }
+.map--viva .maplibregl-cooperative-gesture-screen{ font:600 1rem/1.4 var(--font-body, inherit); padding:1rem; text-align:center; }
 
 /* ── 19. CTA final ────────────────────────────────── */
 .cta-final{
@@ -2013,8 +2029,15 @@ p.cmp__ayuda{ display:none; margin:.9rem 0 0; font-size:.9rem; line-height:1.55;
    (2 fotos quedaban mucho mas grandes que en las otras paginas). Ahora cada grilla tiene
    columnas fijas elegidas para que las filas queden completas. */
 .works{ grid-template-columns:repeat(2,1fr); }
+/* A-066 (22/12/2026): son 9 trabajos (antes 8) y con 4 columnas quedaba uno suelto abajo a la
+   izquierda. En compu van de a 3 (3 filas completas). Ademas, desde 641 px la fila que no se
+   completa (pasa al filtrar por tipo o marca) queda CENTRADA en vez de pegada a la izquierda. */
+@media (min-width:641px){
+  .works{ display:flex; flex-wrap:wrap; justify-content:center; --col:2; --gap:1.6rem; gap:var(--gap); }
+  .works > .work{ flex:0 0 calc((100% - (var(--col) - 1) * var(--gap)) / var(--col)); min-width:0; }
+}
 @media (min-width:1180px){
-  .works{ grid-template-columns:repeat(4,1fr); gap:1.2rem; }
+  .works{ --col:3; }
   .work__body{ padding:1.3rem 1.25rem 1.5rem; }
   .work__body h3{ font-size:1.28rem; }
 }
@@ -2259,4 +2282,24 @@ p.cmp__ayuda{ display:none; margin:.9rem 0 0; font-size:.9rem; line-height:1.55;
   }
   .paso__op.is-on::after{ border-color:#fff; }
   .paso__op--largo{ font-size:clamp(.68rem,3.25vw,.84rem); letter-spacing:0; }
+}
+
+/* ── 39. Mosaico con movimiento (A-066, 22/12/2026; Leandro: 'asi queda muy seco') ─────────
+   Como en el video de referencia: al bajar, las columnas se mueven a distinta velocidad (las
+   impares suben, las pares bajan) y quedan parejas cuando el mosaico esta en el medio de la
+   pantalla. Cada foto, ademas, entra creciendo. Todo CSS atado al scroll; sin soporte o con
+   'reducir movimiento' queda quieto como antes. */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline: view()){
+    .mosaico{ --viaje:46px; padding-block:var(--viaje); overflow:clip; view-timeline:--mosaico block; }
+    .mosaico__col{ animation:mosaicoSube linear both; animation-timeline:--mosaico; animation-range:cover 0% cover 100%; will-change:transform; }
+    .mosaico__col:nth-child(even){ animation-name:mosaicoBaja; }
+    .mosaico__col:nth-child(3n){ --viaje:28px; }
+    @keyframes mosaicoSube{ from{ transform:translateY(var(--viaje)); } to{ transform:translateY(calc(var(--viaje) * -1)); } }
+    @keyframes mosaicoBaja{ from{ transform:translateY(calc(var(--viaje) * -1)); } to{ transform:translateY(var(--viaje)); } }
+    .mosaico__item{ animation:mosaicoEntra linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; }
+    @keyframes mosaicoEntra{ from{ opacity:.25; transform:scale(.9); } }
+    .mosaico__titulo{ margin-bottom:.6rem; }
+    @media (max-width:900px){ .mosaico{ --viaje:22px; } .mosaico__col:nth-child(3n){ --viaje:12px; } }
+  }
 }
