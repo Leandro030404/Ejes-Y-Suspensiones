@@ -35,7 +35,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BarlowCondensed-700-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Inter-400-latin.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=83f873df">
+<link rel="stylesheet" href="assets/css/styles.css?v=9eb913a6">
 <script>document.documentElement.className += ' js';</script>
 
 <script type="application/ld+json">
@@ -227,9 +227,27 @@
 <!-- ══════════ OPINIÓN DESTACADA (G-031) ══════════ -->
 <section class="voz" aria-label="Opinión de un cliente">
   <div class="container voz__inner">
-    <span class="voz__stars" aria-hidden="true">★★★★★</span>
-    <blockquote class="voz__text">Gente seria y cumplidora. El trabajo entregado en tiempo y forma. Muy recomendables.</blockquote>
-    <p class="voz__autor"><strong>Guillermo Bagneres</strong> · opinión en Google · <a href="#opiniones">Ver las demás</a></p>
+    <span class="voz__stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
+    <!-- Textuales de la ficha de Google (las mismas del bloque #opiniones). main.js las va pasando. -->
+    <div class="voz__pila">
+      <figure class="voz__item is-on">
+        <blockquote class="voz__text">Gente seria y cumplidora. El trabajo entregado en tiempo y forma. Muy recomendables.</blockquote>
+        <figcaption class="voz__autor"><strong>Guillermo Bagneres</strong> · opinión en Google</figcaption>
+      </figure>
+      <figure class="voz__item">
+        <blockquote class="voz__text">Excelente atención!.Muy comprometidos en entregar trabajos de calidad, en tiempos y por sobre todo respetando criterios técnicos.</blockquote>
+        <figcaption class="voz__autor"><strong>Fernando Ferreyra</strong> · opinión en Google</figcaption>
+      </figure>
+      <figure class="voz__item">
+        <blockquote class="voz__text">Excelente atención y responsabilidad a través de muchos años de relación comercial y vale hacer mención especial al compromiso demostrado.-</blockquote>
+        <figcaption class="voz__autor"><strong>Compras Marcelini</strong> · opinión en Google</figcaption>
+      </figure>
+      <figure class="voz__item">
+        <blockquote class="voz__text">Muy buena atención...y un precio muy razonable</blockquote>
+        <figcaption class="voz__autor"><strong>Jorgelina T</strong> · opinión en Google</figcaption>
+      </figure>
+    </div>
+    <p class="voz__pie"><a href="#opiniones">Ver todas las opiniones</a></p>
   </div>
 </section>
 
@@ -1366,6 +1384,6 @@
   </figure>
 </div>
 
-<script src="assets/js/main.js?v=c55f1cdd"></script>
+<script src="assets/js/main.js?v=d2908839"></script>
 </body>
 </html>

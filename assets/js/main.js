@@ -1224,3 +1224,95 @@
     inAnio.addEventListener('input', calcular);
   });
 })();
+
+/* ── Opiniones que van pasando en la portada (A-064) ─────────────────────────────
+   Cambia sola cada 6 s mientras el bloque esta en pantalla; se puede pasar con el dedo
+   (deslizando) o con los puntos. Al tocar, deja de pasar sola. Con "reducir movimiento"
+   no pasa sola. Autocontenido, como el comparador. */
+(function () {
+  var caja = document.querySelector('.voz');
+  if (!caja) return;
+  var items = Array.prototype.slice.call(caja.querySelectorAll('.voz__item'));
+  var pila = caja.querySelector('.voz__pila');
+  var est = caja.querySelectorAll('.voz__stars i');
+  Array.prototype.forEach.call(est, function (e, i) { e.style.setProperty('--i', i); });
+  if (items.length < 2 || !pila) { caja.classList.add('is-vista'); return; }
+
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var actual = 0, reloj = null, enVista = false, manual = false;
+
+  var puntos = document.createElement('div');
+  puntos.className = 'voz__puntos';
+  var bots = items.map(function (it, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'voz__punto';
+    b.setAttribute('aria-label', 'Opinión ' + (i + 1) + ' de ' + items.length);
+    b.addEventListener('click', function () { manual = true; ir(i); parar(); });
+    puntos.appendChild(b);
+    return b;
+  });
+  pila.parentNode.insertBefore(puntos, pila.nextSibling);
+
+  function ir(n) {
+    actual = (n + items.length) % items.length;
+    items.forEach(function (it, i) {
+      it.classList.toggle('is-on', i === actual);
+      it.setAttribute('aria-hidden', i === actual ? 'false' : 'true');
+    });
+    bots.forEach(function (b, i) {
+      b.classList.toggle('is-on', i === actual);
+      b.setAttribute('aria-current', i === actual ? 'true' : 'false');
+    });
+  }
+  function parar() { if (reloj) { clearInterval(reloj); reloj = null; } }
+  function andar() {
+    parar();
+    if (quieto || manual || !enVista || document.hidden) return;
+    reloj = setInterval(function () { ir(actual + 1); }, 6000);
+  }
+
+  // Deslizar con el dedo.
+  var x0 = null, y0 = null;
+  pila.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  pila.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    manual = true; parar(); ir(actual + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', andar);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      enVista = es[0].isIntersecting;
+      if (enVista) caja.classList.add('is-vista');
+      andar();
+    }, { threshold: 0.4 }).observe(caja);
+  } else { enVista = true; caja.classList.add('is-vista'); andar(); }
+  ir(0);
+})();
+
+/* ── Fotos que aparecen suaves (A-064) ───────────────────────────────────────────
+   Con datos moviles las fotos que se cargan al bajar aparecian de golpe. Las que todavia
+   no llegaron se esperan invisibles y entran con un fundido corto al terminar de cargar.
+   Solo las de carga diferida (loading="lazy"): la foto principal de arriba no se toca.
+   Si la foto ya estaba cargada o falla, no se hace nada. */
+(function () {
+  if (!('animate' in Element.prototype)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var fotos = document.querySelectorAll('img[loading="lazy"]');
+  Array.prototype.forEach.call(fotos, function (img) {
+    if (img.complete) return;
+    img.style.opacity = '0';
+    var listo = false;
+    function mostrar(conFundido) {
+      if (listo) return;
+      listo = true;
+      img.style.opacity = '';
+      if (conFundido) img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.23,1,.32,1)' });
+    }
+    img.addEventListener('load', function () { mostrar(true); }, { once: true });
+    img.addEventListener('error', function () { mostrar(false); }, { once: true });
+  });
+})();
